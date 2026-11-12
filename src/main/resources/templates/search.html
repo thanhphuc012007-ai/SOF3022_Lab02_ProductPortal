@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - Tìm kiếm sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="page">
+    <h1>Bài 2: Tìm kiếm sản phẩm</h1>
+
+    <form method="get" action="/search" id="searchForm"
+          onsubmit="this.action = '/search/' + document.getElementById('categoryId').value;">
+        <div class="form-row">
+            <label for="categoryId">Mã loại sản phẩm</label>
+            <select id="categoryId" required>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.id} + ' - ' + ${category.name}">1 - Điện tử</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="keyword">Từ khóa tìm kiếm</label>
+            <input type="text" id="keyword" name="keyword" placeholder="Ví dụ: laptop">
+        </div>
+
+        <div class="form-row">
+            <label for="page">Trang hiện tại</label>
+            <input type="number" id="page" name="page" min="0" placeholder="Mặc định 0">
+        </div>
+
+        <div class="form-row">
+            <label for="size">Số sản phẩm mỗi trang</label>
+            <input type="number" id="size" name="size" min="1" placeholder="Mặc định 5">
+        </div>
+
+        <button type="submit">Tìm kiếm</button>
+    </form>
+
+    <div th:if="${result}" class="result-box">
+        <h2>Điều kiện tìm kiếm</h2>
+        <p><b>Mã loại sản phẩm:</b> <span th:text="${categoryId}">1</span>
+            (<span th:text="${categoryName}">Điện tử</span>)</p>
+        <p><b>Từ khóa:</b> <span th:text="${keyword != '' ? keyword : '(không có)'}">laptop</span></p>
+        <p><b>Trang hiện tại:</b> <span th:text="${page}">0</span></p>
+        <p><b>Số sản phẩm trên trang:</b> <span th:text="${size}">5</span></p>
+        <p class="message" th:text="${searchMessage}">Thông báo điều kiện tìm kiếm</p>
+
+        <h3>Sản phẩm phù hợp</h3>
+        <p th:if="${#lists.isEmpty(matchedProducts)}">Không tìm thấy sản phẩm phù hợp.</p>
+        <table th:unless="${#lists.isEmpty(matchedProducts)}">
+            <thead>
+            <tr><th>Mã</th><th>Tên</th><th>Giá</th><th>Số lượng</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${matchedProducts}">
+                <td th:text="${product.id}">P01</td>
+                <td th:text="${product.name}">Tên sản phẩm</td>
+                <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</td>
+                <td th:text="${product.quantity}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="back-link"><a th:href="@{/home/index}">&larr; Về trang chủ</a></p>
+</div>
+</body>
+</html>

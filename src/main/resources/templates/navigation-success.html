@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - Điều hướng</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="page">
+    <h1>Bài 5: Điều hướng View, Forward, Redirect, ResponseBody</h1>
+
+    <div th:if="${message}" class="alert-success" th:text="${message}">
+        Thao tác sản phẩm đã thành công!
+    </div>
+
+    <h2>Chọn tình huống để thử</h2>
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>1. Trả về View thường</h3>
+            <p>Controller trả về tên View và truyền message qua Model.</p>
+            <a class="button" th:href="@{/navigation/success}">Mở trang thông báo</a>
+        </div>
+
+        <div class="demo-card">
+            <h3>2. Forward</h3>
+            <p>Chuyển tiếp sang <code>/navigation/success</code> trong cùng request.</p>
+            <a class="button" th:href="@{/navigation/intermediate}">Gọi URL trung gian</a>
+        </div>
+
+        <div class="demo-card">
+            <h3>3. Redirect</h3>
+            <p>Sau khi thêm sản phẩm, chuyển hướng về trang danh sách.</p>
+            <form method="post" th:action="@{/navigation/add}">
+                <button type="submit">Thêm sản phẩm thành công</button>
+            </form>
+        </div>
+
+        <div class="demo-card">
+            <h3>4. @ResponseBody</h3>
+            <p>Trả trực tiếp chuỗi trạng thái, không qua View.</p>
+            <a class="button" th:href="@{/navigation/status}">Kiểm tra trạng thái</a>
+        </div>
+    </div>
+
+    <p class="back-link">
+        <a th:href="@{/navigation/compare}">Xem bảng so sánh 4 cơ chế</a> |
+        <a th:href="@{/navigation/list}">Danh sách sản phẩm</a> |
+        <a th:href="@{/home/index}">Về trang chủ</a>
+    </p>
+</div>
+</body>
+</html>

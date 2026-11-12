@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - So sánh cơ chế điều hướng</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="page">
+    <h1>So sánh View thường, Forward, Redirect và @ResponseBody</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Tiêu chí</th>
+            <th>Trả về View thường</th>
+            <th>forward</th>
+            <th>redirect</th>
+            <th>@ResponseBody</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><b>URL trên trình duyệt</b></td>
+            <td>Giữ nguyên URL đã gọi</td>
+            <td>Giữ nguyên URL ban đầu</td>
+            <td>Đổi sang URL đích</td>
+            <td>Giữ nguyên URL đã gọi</td>
+        </tr>
+        <tr>
+            <td><b>Số request</b></td>
+            <td>1 request</td>
+            <td>1 request (chuyển tiếp phía server)</td>
+            <td>2 request (browser gọi lại URL mới)</td>
+            <td>1 request</td>
+        </tr>
+        <tr>
+            <td><b>Dữ liệu Model</b></td>
+            <td>Giữ nguyên</td>
+            <td>Giữ nguyên khi forward</td>
+            <td>Mất, cần flash attribute</td>
+            <td>Không dùng View/Model</td>
+        </tr>
+        <tr>
+            <td><b>View được render</b></td>
+            <td>Có</td>
+            <td>Có (View của URL đích)</td>
+            <td>Có (View của request mới)</td>
+            <td>Không, trả dữ liệu thô</td>
+        </tr>
+        <tr>
+            <td><b>Trường hợp sử dụng</b></td>
+            <td>Hiển thị trang thông thường</td>
+            <td>Chia sẻ xử lý nội bộ giữa các URL</td>
+            <td>Tránh submit lại form khi refresh (PRG)</td>
+            <td>API trả chuỗi/JSON/XML</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Minh hoạ trong project</h2>
+    <ul>
+        <li><code>GET /navigation/success</code> &rarr; trả View <code>navigation-success</code> và message qua Model.</li>
+        <li><code>GET /navigation/intermediate</code> &rarr; <code>forward:/navigation/success</code> (một request).</li>
+        <li><code>POST /navigation/add</code> &rarr; <code>redirect:/navigation/list</code> (hai request, tránh resubmit).</li>
+        <li><code>GET /navigation/status</code> &rarr; <code>@ResponseBody</code> trả chuỗi trạng thái.</li>
+    </ul>
+
+    <p class="back-link">
+        <a th:href="@{/navigation}">&larr; Về trang điều hướng</a> |
+        <a th:href="@{/home/index}">Về trang chủ</a>
+    </p>
+</div>
+</body>
+</html>

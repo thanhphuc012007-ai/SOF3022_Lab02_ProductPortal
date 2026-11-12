@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - Request Demo</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="page">
+    <h1>Bài 1: Bộ điều hướng Request</h1>
+    <p>Chọn một thao tác bên dưới để xem Controller đã xử lý request như thế nào.</p>
+
+    <div class="demo-grid">
+        <div class="demo-card">
+            <h3>Mở trang danh sách sản phẩm</h3>
+            <p>Phương thức: <b>GET</b></p>
+            <a class="button" th:href="@{/request-demo/products}">Mở danh sách</a>
+        </div>
+
+        <div class="demo-card">
+            <h3>Thêm sản phẩm</h3>
+            <p>Phương thức: <b>POST</b></p>
+            <form method="post" th:action="@{/request-demo/products}">
+                <input type="text" name="name" placeholder="Tên sản phẩm" required>
+                <button type="submit">Gửi POST</button>
+            </form>
+        </div>
+
+        <div class="demo-card">
+            <h3>Tìm kiếm sản phẩm</h3>
+            <p>Phương thức: <b>GET</b></p>
+            <form method="get" th:action="@{/request-demo/search}">
+                <input type="text" name="keyword" placeholder="Từ khóa" required>
+                <button type="submit">Gửi GET</button>
+            </form>
+        </div>
+
+        <div class="demo-card">
+            <h3>Tham số trên URL</h3>
+            <p>Phương thức: <b>GET</b> - <code>/request-demo/products/P01</code></p>
+            <a class="button" th:href="@{/request-demo/products/P01}">Mở sản phẩm P01</a>
+        </div>
+    </div>
+
+    <p class="back-link"><a th:href="@{/home/index}">&larr; Về trang chủ</a></p>
+</div>
+</body>
+</html>

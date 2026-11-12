@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - Kết quả sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="page">
+    <h1>Thông tin sản phẩm vừa nhập</h1>
+
+    <div th:if="${error != null}" class="alert-error" th:text="${error}">
+        Dữ liệu chưa hợp lệ.
+    </div>
+
+    <div class="result-box">
+        <p><b>Mã sản phẩm:</b> <span th:text="${product.id}">P06</span></p>
+        <p><b>Tên sản phẩm:</b> <span th:text="${product.name}">Tên sản phẩm</span></p>
+        <p><b>Giá sản phẩm:</b>
+            <span th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</span>
+        </p>
+        <p><b>Số lượng:</b> <span th:text="${product.quantity}">0</span></p>
+        <p><b>Mã loại sản phẩm:</b> <span th:text="${product.categoryId}">1</span></p>
+        <p><b>Trạng thái:</b> <span th:text="${statusText}">Còn bán</span></p>
+        <p><b>Thành tiền tạm tính:</b>
+            <span th:text="${#numbers.formatDecimal(subtotal, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</span>
+        </p>
+    </div>
+
+    <p class="back-link">
+        <a th:href="@{/product/create}">&larr; Nhập sản phẩm khác</a> |
+        <a th:href="@{/home/index}">Về trang chủ</a>
+    </p>
+</div>
+</body>
+</html>

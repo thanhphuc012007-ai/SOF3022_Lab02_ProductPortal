@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - Kết quả Request</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="page">
+    <h1>Kết quả xử lý Request</h1>
+
+    <div class="result-box">
+        <p><b>Thao tác:</b> <span th:text="${action}">Mô tả thao tác</span></p>
+        <p><b>Loại request:</b>
+            <span class="badge" th:text="${requestMethod}">GET</span>
+        </p>
+        <p><b>URL đã gọi:</b> <code th:text="${requestUrl}">http://localhost:8080/...</code></p>
+        <p><b>Phương thức Controller:</b> <code th:text="${controllerMethod}">Controller.method</code></p>
+        <p th:if="${paramInfo}"><b>Tham số:</b> <span th:text="${paramInfo}">...</span></p>
+    </div>
+
+    <p class="back-link">
+        <a th:href="@{/request-demo}">&larr; Thử thao tác khác</a> |
+        <a th:href="@{/home/index}">Về trang chủ</a>
+    </p>
+</div>
+</body>
+</html>
