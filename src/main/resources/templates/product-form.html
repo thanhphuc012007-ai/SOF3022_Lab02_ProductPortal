@@ -12,7 +12,7 @@
     <form method="post" th:action="@{/product/create}" th:object="${product}">
         <div class="form-row">
             <label for="id">Mã sản phẩm</label>
-            <input type="text" id="id" th:field="*{id}" placeholder="Ví dụ: P06" required>
+            <input type="text" id="id" th:field="*{id}" placeholder="Ví dụ: P06">
         </div>
 
         <div class="form-row">
@@ -22,20 +22,20 @@
 
         <div class="form-row">
             <label for="price">Giá sản phẩm</label>
-            <input type="number" id="price" th:field="*{price}" step="0.01" min="0" required>
+            <input type="number" id="price" th:field="*{price}" step="0.01" min="0">
         </div>
 
         <div class="form-row">
             <label for="quantity">Số lượng</label>
-            <input type="number" id="quantity" th:field="*{quantity}" min="0" required>
+            <input type="number" id="quantity" th:field="*{quantity}" min="0">
         </div>
 
         <div class="form-row">
             <label for="categoryId">Mã loại sản phẩm</label>
-            <select id="categoryId" th:field="*{categoryId}" required>
+            <select id="categoryId" th:field="*{categoryId}">
                 <option th:each="category : ${categories}"
                         th:value="${category.id}"
-                        th:text="${category.id} + ' - ' + ${category.name}">1 - Điện tử</option>
+                        th:text="|${category.id} - ${category.name}|">1 - Điện tử</option>
             </select>
         </div>
 

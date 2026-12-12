@@ -10,13 +10,13 @@
     <h1>Bài 2: Tìm kiếm sản phẩm</h1>
 
     <form method="get" action="/search" id="searchForm"
-          onsubmit="this.action = '/search/' + document.getElementById('categoryId').value;">
+          onsubmit="this.action = '/search/' + encodeURIComponent(document.getElementById('categoryId').value);">
         <div class="form-row">
             <label for="categoryId">Mã loại sản phẩm</label>
             <select id="categoryId" required>
                 <option th:each="category : ${categories}"
                         th:value="${category.id}"
-                        th:text="${category.id} + ' - ' + ${category.name}">1 - Điện tử</option>
+                        th:text="|${category.id} - ${category.name}|">1 - Điện tử</option>
             </select>
         </div>
 
@@ -48,20 +48,35 @@
         <p class="message" th:text="${searchMessage}">Thông báo điều kiện tìm kiếm</p>
 
         <h3>Sản phẩm phù hợp</h3>
-        <p th:if="${#lists.isEmpty(matchedProducts)}">Không tìm thấy sản phẩm phù hợp.</p>
-        <table th:unless="${#lists.isEmpty(matchedProducts)}">
-            <thead>
-            <tr><th>Mã</th><th>Tên</th><th>Giá</th><th>Số lượng</th></tr>
-            </thead>
-            <tbody>
-            <tr th:each="product : ${matchedProducts}">
-                <td th:text="${product.id}">P01</td>
-                <td th:text="${product.name}">Tên sản phẩm</td>
-                <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</td>
-                <td th:text="${product.quantity}">0</td>
-            </tr>
-            </tbody>
-        </table>
+        <p th:if="${#lists.isEmpty(pageProducts)}">Không tìm thấy sản phẩm phù hợp.</p>
+        <div th:unless="${#lists.isEmpty(pageProducts)}">
+            <p><b>Tổng số sản phẩm phù hợp:</b> <span th:text="${totalMatched}">0</span></p>
+            <table>
+                <thead>
+                <tr><th>Mã</th><th>Tên</th><th>Giá</th><th>Số lượng</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="product : ${pageProducts}">
+                    <td th:text="${product.id}">P01</td>
+                    <td th:text="${product.name}">Tên sản phẩm</td>
+                    <td th:text="|${#numbers.formatInteger(product.price, 0, 'COMMA')} đ|">0 đ</td>
+                    <td th:text="${product.quantity}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="back-link" th:if="${totalPages > 1}">
+            <a class="button" th:if="${page > 0}"
+               th:href="@{/search/{id}(id=${categoryId}, keyword=${keyword}, page=${page - 1}, size=${size})}">
+                &larr; Trang trước
+            </a>
+            <span th:text="|Trang ${page + 1} / ${totalPages}|">Trang 1 / 1</span>
+            <a class="button" th:if="${page + 1 < totalPages}"
+               th:href="@{/search/{id}(id=${categoryId}, keyword=${keyword}, page=${page + 1}, size=${size})}">
+                Trang sau &rarr;
+            </a>
+        </div>
     </div>
 
     <p class="back-link"><a th:href="@{/home/index}">&larr; Về trang chủ</a></p>

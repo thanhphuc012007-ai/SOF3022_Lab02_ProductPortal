@@ -11,11 +11,9 @@
 
     <div class="result-box">
         <p><b>Thao tác:</b> <span th:text="${action}">Mô tả thao tác</span></p>
-        <p><b>Loại request:</b>
-            <span class="badge" th:text="${requestMethod}">GET</span>
-        </p>
+        <p><b>Loại request:</b> <span class="badge" th:text="${requestMethod}">GET</span></p>
         <p><b>URL đã gọi:</b> <code th:text="${requestUrl}">http://localhost:8080/...</code></p>
-        <p><b>Phương thức Controller:</b> <code th:text="${controllerMethod}">Controller.method</code></p>
+        <p><b>Phương thức Controller:</b> <code th:text="${controllerMethod}">Controller.method(...)</code></p>
         <p th:if="${paramInfo}"><b>Tham số:</b> <span th:text="${paramInfo}">...</span></p>
     </div>
 

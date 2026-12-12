@@ -17,6 +17,8 @@ import poly.edu.service.ProductCatalog;
 @RequestMapping("/search")
 public class SearchController {
 
+    private static final int DEFAULT_PAGE_SIZE = 5;
+
     private final ProductCatalog productCatalog;
 
     public SearchController(ProductCatalog productCatalog) {
@@ -37,15 +39,16 @@ public class SearchController {
             @RequestParam(name = "size") Optional<Integer> size,
             Model model) {
 
-        int currentPage = page.orElse(0);
-        int pageSize = size.orElse(5);
+        int currentPage = Math.max(page.orElse(0), 0);
+        int pageSize = size.filter(value -> value > 0).orElse(DEFAULT_PAGE_SIZE);
         String searchKeyword = keyword == null ? "" : keyword.trim();
 
-        List<Product> matchedProducts = productCatalog.getProducts().stream()
-                .filter(product -> product.getCategoryId().equalsIgnoreCase(categoryId))
-                .filter(product -> searchKeyword.isEmpty()
-                        || product.getName().toLowerCase().contains(searchKeyword.toLowerCase()))
-                .toList();
+        List<Product> matchedProducts = productCatalog.search(categoryId, searchKeyword);
+
+        int fromIndex = Math.min(currentPage * pageSize, matchedProducts.size());
+        int toIndex = Math.min(fromIndex + pageSize, matchedProducts.size());
+        List<Product> pageProducts = matchedProducts.subList(fromIndex, toIndex);
+        int totalPages = (int) Math.ceil((double) matchedProducts.size() / pageSize);
 
         String categoryName = productCatalog.getCategoryName(categoryId);
         String displayKeyword = searchKeyword.isEmpty() ? "(không có)" : searchKeyword;
@@ -57,9 +60,11 @@ public class SearchController {
         model.addAttribute("keyword", searchKeyword);
         model.addAttribute("page", currentPage);
         model.addAttribute("size", pageSize);
-        model.addAttribute("matchedProducts", matchedProducts);
+        model.addAttribute("pageProducts", pageProducts);
+        model.addAttribute("totalMatched", matchedProducts.size());
+        model.addAttribute("totalPages", totalPages);
         model.addAttribute("searchMessage", String.format(
-                "Đang tìm sản phẩm thuộc loại %s, từ khóa %s, trang %d, kích thước trang %d",
+                "Đang tìm sản phẩm thuộc loại %s, từ khóa %s, trang %d, kích thước trang %d.",
                 categoryName, displayKeyword, currentPage, pageSize));
         return "search";
     }

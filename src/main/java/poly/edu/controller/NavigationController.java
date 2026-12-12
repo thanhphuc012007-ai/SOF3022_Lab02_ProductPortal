@@ -52,7 +52,7 @@ public class NavigationController {
         return "navigation-list";
     }
 
-    @GetMapping("/status")
+    @GetMapping(value = "/status", produces = "text/plain;charset=UTF-8")
     @ResponseBody
     public String status() {
         return "OK - Hệ thống Product Portal đang hoạt động bình thường.";

@@ -29,18 +29,19 @@ public class ProductController {
 
     @PostMapping("/create")
     public String create(@ModelAttribute("product") Product product, Model model) {
-        String error = null;
-
-        if (product.getName() == null || product.getName().isBlank()) {
-            error = "Tên sản phẩm không được để trống.";
-        } else if (product.getPrice() <= 0) {
-            error = "Giá sản phẩm phải lớn hơn 0.";
-        }
-
-        model.addAttribute("product", product);
         model.addAttribute("statusText", product.isAvailable() ? "Còn bán" : "Ngừng bán");
-        model.addAttribute("subtotal", product.getPrice() * product.getQuantity());
-        model.addAttribute("error", error);
+        model.addAttribute("subtotal", product.getSubtotal());
+        model.addAttribute("error", validate(product));
         return "product-result";
+    }
+
+    private String validate(Product product) {
+        if (product.getName() == null || product.getName().isBlank()) {
+            return "Tên sản phẩm không được để trống.";
+        }
+        if (product.getPrice() <= 0) {
+            return "Giá sản phẩm phải lớn hơn 0.";
+        }
+        return null;
     }
 }

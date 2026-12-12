@@ -16,7 +16,7 @@
         <p><b>Mã:</b> <span th:text="*{id}">P01</span></p>
         <p><b>Tên:</b> <span th:text="*{name}">Tên sản phẩm</span></p>
         <p><b>Giá:</b>
-            <span th:text="${#numbers.formatDecimal(featuredProduct.price, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</span>
+            <span th:text="|${#numbers.formatInteger(featuredProduct.price, 0, 'COMMA')} đ|">0 đ</span>
         </p>
         <p><b>Số lượng:</b> <span th:text="*{quantity}">0</span></p>
     </div>
@@ -38,11 +38,11 @@
         <tr th:each="product : ${products}">
             <td th:text="${product.id}">P01</td>
             <td th:text="${product.name}">Tên sản phẩm</td>
-            <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</td>
+            <td th:text="|${#numbers.formatInteger(product.price, 0, 'COMMA')} đ|">0 đ</td>
             <td th:text="${product.quantity}">0</td>
             <td th:text="${categoryNames[product.categoryId]}">Điện tử</td>
-            <td th:text="${product.available} ? 'Còn bán' : 'Ngừng bán'">Còn bán</td>
-            <td th:text="${#numbers.formatDecimal(product.subtotal, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</td>
+            <td th:text="${product.available ? 'Còn bán' : 'Ngừng bán'}">Còn bán</td>
+            <td th:text="|${#numbers.formatInteger(product.subtotal, 0, 'COMMA')} đ|">0 đ</td>
         </tr>
         </tbody>
     </table>
@@ -50,7 +50,7 @@
     <h2>Danh sách loại sản phẩm</h2>
     <ul>
         <li th:each="category : ${categories}"
-            th:text="${category.id} + ' - ' + ${category.name}">1 - Điện tử</li>
+            th:text="|${category.id} - ${category.name}|">1 - Điện tử</li>
     </ul>
 
     <div class="stat-grid">
@@ -61,7 +61,7 @@
         <div class="stat-card">
             <span class="stat-label">Tổng giá trị tồn kho tạm tính</span>
             <span class="stat-value"
-                  th:text="${#numbers.formatDecimal(totalInventoryValue, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</span>
+                  th:text="|${#numbers.formatInteger(totalInventoryValue, 0, 'COMMA')} đ|">0 đ</span>
         </div>
     </div>
 

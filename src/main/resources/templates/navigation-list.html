@@ -21,9 +21,9 @@
         <tr th:each="product : ${products}">
             <td th:text="${product.id}">P01</td>
             <td th:text="${product.name}">Tên sản phẩm</td>
-            <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' đ'}">0 đ</td>
+            <td th:text="|${#numbers.formatInteger(product.price, 0, 'COMMA')} đ|">0 đ</td>
             <td th:text="${product.quantity}">0</td>
-            <td th:text="${product.available} ? 'Còn bán' : 'Ngừng bán'">Còn bán</td>
+            <td th:text="${product.available ? 'Còn bán' : 'Ngừng bán'}">Còn bán</td>
         </tr>
         </tbody>
     </table>

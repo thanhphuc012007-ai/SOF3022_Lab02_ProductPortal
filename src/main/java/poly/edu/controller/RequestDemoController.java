@@ -22,9 +22,8 @@ public class RequestDemoController {
     @GetMapping("/products")
     public String listProducts(HttpServletRequest request, Model model) {
         addRequestInfo(request, model,
-                "GET",
-                "RequestDemoController.listProducts",
-                "Mở trang danh sách sản phẩm");
+                "RequestDemoController.listProducts(...)",
+                "Mở danh sách sản phẩm");
         return "request-demo-result";
     }
 
@@ -33,11 +32,9 @@ public class RequestDemoController {
             @RequestParam(name = "name", required = false) String name,
             Model model) {
         addRequestInfo(request, model,
-                "POST",
-                "RequestDemoController.addProduct",
+                "RequestDemoController.addProduct(...)",
                 "Gửi yêu cầu thêm sản phẩm");
-        model.addAttribute("paramInfo", "Tên sản phẩm gửi lên: "
-                + (name == null || name.isBlank() ? "(không có)" : name));
+        model.addAttribute("paramInfo", "Tên sản phẩm gửi lên: " + display(name));
         return "request-demo-result";
     }
 
@@ -46,11 +43,9 @@ public class RequestDemoController {
             @RequestParam(name = "keyword", required = false) String keyword,
             Model model) {
         addRequestInfo(request, model,
-                "GET",
-                "RequestDemoController.searchProduct",
+                "RequestDemoController.searchProduct(...)",
                 "Gửi yêu cầu tìm kiếm sản phẩm");
-        model.addAttribute("paramInfo", "Từ khóa: "
-                + (keyword == null || keyword.isBlank() ? "(không có)" : keyword));
+        model.addAttribute("paramInfo", "Từ khóa: " + display(keyword));
         return "request-demo-result";
     }
 
@@ -59,24 +54,28 @@ public class RequestDemoController {
             @PathVariable("id") String id,
             Model model) {
         addRequestInfo(request, model,
-                "GET",
-                "RequestDemoController.productDetail",
+                "RequestDemoController.productDetail(@PathVariable id)",
                 "Gửi yêu cầu có kèm tham số trên URL");
         model.addAttribute("paramInfo", "Mã sản phẩm trên URL: " + id);
         return "request-demo-result";
     }
 
     private void addRequestInfo(HttpServletRequest request, Model model,
-            String method, String controllerMethod, String action) {
+            String controllerMethod, String action) {
 
         String url = request.getRequestURL().toString();
-        if (request.getQueryString() != null) {
-            url += "?" + request.getQueryString();
+        String queryString = request.getQueryString();
+        if (queryString != null && !queryString.isBlank()) {
+            url += "?" + queryString;
         }
 
-        model.addAttribute("requestMethod", method);
+        model.addAttribute("requestMethod", request.getMethod());
         model.addAttribute("requestUrl", url);
         model.addAttribute("controllerMethod", controllerMethod);
         model.addAttribute("action", action);
+    }
+
+    private String display(String value) {
+        return value == null || value.isBlank() ? "(không có)" : value;
     }
 }

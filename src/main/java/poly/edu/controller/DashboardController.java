@@ -34,14 +34,13 @@ public class DashboardController {
 
     @GetMapping("/product/dashboard")
     public String dashboard(Model model) {
-        List<Product> products = productCatalog.getProducts();
         Map<String, String> categoryNames = productCatalog.getCategories().stream()
                 .collect(Collectors.toMap(Category::getId, Category::getName));
 
         model.addAttribute("welcome", "Chào mừng bạn đến với trang quản lý sản phẩm!");
         model.addAttribute("featuredProduct", productCatalog.getFeaturedProduct());
         model.addAttribute("categoryNames", categoryNames);
-        model.addAttribute("totalProducts", products.size());
+        model.addAttribute("totalProducts", productCatalog.getProducts().size());
         model.addAttribute("totalInventoryValue", productCatalog.getTotalInventoryValue());
         return "product-dashboard";
     }
